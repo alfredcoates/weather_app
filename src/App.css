@@ -1,0 +1,348 @@
+/* ===== Weather App Styles ===== */
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.unit-toggle {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+.unit-toggle:hover { background: #e0e0e0; }
+
+/* Search */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.search-bar input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+.search-bar button {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #1976d2;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.search-bar button:hover:not(:disabled) { background: #1565c0; }
+.search-bar button:disabled { opacity: 0.5; cursor: default; }
+
+/* Card */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+}
+.card h3 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+/* Current weather */
+.current-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.current-header h2 { margin: 0 0 4px; font-size: 1.5rem; }
+.current-header .description {
+  text-transform: capitalize;
+  color: #666;
+  margin: 0;
+}
+.current-header img { width: 80px; height: 80px; }
+
+.temp-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 12px 0 20px;
+}
+.temp-main { font-size: 3.5rem; font-weight: 700; line-height: 1; }
+.feels-like { color: #777; font-size: 1rem; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  background: #f7f9fc;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.stat-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-value { font-size: 1rem; font-weight: 600; margin-top: 4px; }
+.aqi-badge { font-weight: 700; }
+
+/* Forecast */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.forecast-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f7f9fc;
+  border-radius: 12px;
+  padding: 12px 8px;
+  gap: 4px;
+}
+.day-label { font-size: 0.8rem; color: #666; font-weight: 600; text-align: center; }
+.forecast-day img { width: 48px; height: 48px; }
+.day-desc { font-size: 0.8rem; color: #555; text-align: center; }
+.day-temps { display: flex; gap: 8px; font-size: 0.9rem; }
+.day-high { font-weight: 700; }
+.day-low { color: #888; }
+.day-pop { font-size: 0.8rem; color: #1976d2; }
+
+/* Air quality */
+.aqi-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-left: 4px solid;
+  border-radius: 8px;
+  background: #f7f9fc;
+  margin-bottom: 16px;
+}
+.aqi-number { font-size: 2rem; font-weight: 700; }
+.aqi-label { font-size: 1.2rem; font-weight: 600; }
+
+.pollutants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.pollutant {
+  display: flex;
+  flex-direction: column;
+  background: #f7f9fc;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.pollutant-label { font-size: 0.75rem; color: #888; text-transform: uppercase; }
+.pollutant-value { font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
+
+/* States */
+.error {
+  background: #fdecea;
+  color: #c62828;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.loading, .placeholder {
+  text-align: center;
+  color: #888;
+  padding: 48px 0;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+  .forecast-grid { grid-template-columns: repeat(3, 1fr); }
+  .temp-main { font-size: 2.8rem; }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
